@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Успішність студентів</title>
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+
+    <header>
+        <h1>Успішність студентів</h1>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('students')">Студенти</button>
+        <button class="tab-btn" onclick="showTab('disciplines')">Дисципліни</button>
+        <button class="tab-btn" onclick="showTab('grades')">Оцінки</button>
+    </div>
+
+    
+    <div id="tab-students" class="tab-content">
+
+        <h2>Додати студента</h2>
+        <form action="javascript:void(0);" method="POST" onsubmit="addStudent()">
+            <input type="text" id="s-add-lastName" placeholder="Прізвище" required>
+            <input type="text" id="s-add-firstName" placeholder="Ім'я" required>
+            <input type="text" id="s-add-middleName" placeholder="По батькові">
+            <input type="text" id="s-add-faculty" placeholder="Факультет">
+            <input type="text" id="s-add-department" placeholder="Кафедра">
+            <input type="submit" value="Додати">
+        </form>
+
+        <div id="s-editForm" class="edit-form">
+            <h3>Редагувати студента</h3>
+            <form action="javascript:void(0);" onsubmit="updateStudent()">
+                <input type="hidden" id="s-edit-id">
+                <input type="text" id="s-edit-lastName" placeholder="Прізвище">
+                <input type="text" id="s-edit-firstName" placeholder="Ім'я">
+                <input type="text" id="s-edit-middleName" placeholder="По батькові">
+                <input type="text" id="s-edit-faculty" placeholder="Факультет">
+                <input type="text" id="s-edit-department" placeholder="Кафедра">
+                <input type="submit" value="Зберегти">
+                <button type="button" onclick="closeStudentInput()">✕ Скасувати</button>
+            </form>
+        </div>
+
+        <p id="s-counter" class="counter"></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Прізвище</th>
+                    <th>Ім'я</th>
+                    <th>По батькові</th>
+                    <th>Факультет</th>
+                    <th>Кафедра</th>
+                    <th colspan="2"></th>
+                </tr>
+            </thead>
+            <tbody id="students-tbody"></tbody>
+        </table>
+    </div>
+
+   
+    <div id="tab-disciplines" class="tab-content" style="display:none;">
+
+        <h2>Додати дисципліну</h2>
+        <form action="javascript:void(0);" method="POST" onsubmit="addDiscipline()">
+            <input type="text" id="d-add-name" placeholder="Назва дисципліни" required>
+            <input type="submit" value="Додати">
+        </form>
+
+        <div id="d-editForm" class="edit-form">
+            <h3>Редагувати дисципліну</h3>
+            <form action="javascript:void(0);" onsubmit="updateDiscipline()">
+                <input type="hidden" id="d-edit-id">
+                <input type="text" id="d-edit-name" placeholder="Назва дисципліни">
+                <input type="submit" value="Зберегти">
+                <button type="button" onclick="closeDisciplineInput()">✕ Скасувати</button>
+            </form>
+        </div>
+
+        <p id="d-counter" class="counter"></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Назва</th>
+                    <th colspan="2"></th>
+                </tr>
+            </thead>
+            <tbody id="disciplines-tbody"></tbody>
+        </table>
+    </div>
+
+    
+    <div id="tab-grades" class="tab-content" style="display:none;">
+
+        <h2>Додати оцінку</h2>
+        <form action="javascript:void(0);" method="POST" onsubmit="addGrade()">
+            <select id="g-add-studentId" required>
+                <option value="">-- Оберіть студента --</option>
+            </select>
+            <select id="g-add-disciplineId" required>
+                <option value="">-- Оберіть дисципліну --</option>
+            </select>
+            <input type="number" id="g-add-value" placeholder="Оцінка (1–100)" min="1" max="100" required>
+            <input type="date" id="g-add-date" required>
+            <input type="submit" value="Додати">
+        </form>
+
+        <div id="g-editForm" class="edit-form">
+            <h3>Редагувати оцінку</h3>
+            <form action="javascript:void(0);" onsubmit="updateGrade()">
+                <input type="hidden" id="g-edit-id">
+                <select id="g-edit-studentId">
+                    <option value="">-- Оберіть студента --</option>
+                </select>
+                <select id="g-edit-disciplineId">
+                    <option value="">-- Оберіть дисципліну --</option>
+                </select>
+                <input type="number" id="g-edit-value" placeholder="Оцінка (1–100)" min="1" max="100">
+                <input type="date" id="g-edit-date">
+                <input type="submit" value="Зберегти">
+                <button type="button" onclick="closeGradeInput()">✕ Скасувати</button>
+            </form>
+        </div>
+
+        <p id="g-counter" class="counter"></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Студент</th>
+                    <th>Дисципліна</th>
+                    <th>Оцінка</th>
+                    <th>Дата</th>
+                    <th colspan="2"></th>
+                </tr>
+            </thead>
+            <tbody id="grades-tbody"></tbody>
+        </table>
+    </div>
+
+    <script src="js/lab2.js"></script>
+    <script>
+        getStudents();
+        getDisciplines();
+        getGrades();
+    </script>
+</body>
+</html>

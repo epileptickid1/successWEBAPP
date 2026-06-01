@@ -1,0 +1,235 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    background: #f0f2f5;
+    color: #1a1a2e;
+    min-height: 100vh;
+}
+
+
+header {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 18px 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+
+    header h1 {
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: .5px;
+    }
+
+
+.tabs {
+    display: flex;
+    background: #fff;
+    border-bottom: 2px solid #dde1ea;
+    padding: 0 32px;
+    gap: 4px;
+}
+
+.tab-btn {
+    padding: 12px 22px;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color .2s, border-color .2s;
+}
+
+    .tab-btn:hover {
+        color: #1a1a2e;
+    }
+
+    .tab-btn.active {
+        color: #1a1a2e;
+        border-bottom-color: #4361ee;
+        font-weight: 600;
+    }
+
+
+.tab-content {
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 0 24px;
+}
+
+    .tab-content h2 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #1a1a2e;
+    }
+
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: #fff;
+    padding: 14px 16px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    margin-bottom: 16px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    padding: 7px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #1a1a2e;
+    background: #fff;
+    min-width: 140px;
+    transition: border-color .15s;
+}
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="date"]:focus,
+    select:focus {
+        outline: none;
+        border-color: #4361ee;
+        box-shadow: 0 0 0 2px rgba(67,97,238,.15);
+    }
+
+input[type="submit"] {
+    padding: 7px 18px;
+    background: #4361ee;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+    input[type="submit"]:hover {
+        background: #3451d1;
+    }
+
+
+.edit-form {
+    display: none;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+
+    .edit-form h3 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #3451d1;
+    }
+
+
+button[onclick^="close"] {
+    padding: 7px 14px;
+    background: transparent;
+    color: #666;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .15s;
+}
+
+    button[onclick^="close"]:hover {
+        background: #f3f4f6;
+    }
+
+
+.counter {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+
+thead tr {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+th {
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+}
+
+tbody tr {
+    border-bottom: 1px solid #f0f0f5;
+    transition: background .1s;
+}
+
+    tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    tbody tr:hover {
+        background: #f8f9ff;
+    }
+
+td {
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #333;
+    vertical-align: middle;
+}
+
+    
+    td button {
+        padding: 5px 12px;
+        border: none;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: opacity .15s;
+    }
+
+        td button:hover {
+            opacity: .85;
+        }
+
+        td button:not(.btn-delete) {
+            background: #e0e7ff;
+            color: #3451d1;
+        }
+
+        td button.btn-delete {
+            background: #fee2e2;
+            color: #dc2626;
+            margin-left: 6px;
+        }
